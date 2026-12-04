@@ -36,7 +36,7 @@ Pengembangan menggunakan Flutter dan Provider. Bantuan AI digunakan untuk memaha
 
 **Peran: Campuran**
 
-Berkas tersebut merupakan bagian dari pengembangan versi sebelumnya. Validasi dan kesalahan pada versi awal menjadi bahan evaluasi. Pada implementasi terbaru, alur Login dan Register tidak lagi digunakan sebagai alur utama aplikasi.
+Berkas tersebut merupakan bagian dari pengembangan versi sebelumnya. Validasi dan kesalahan pada versi awal menjadi bahan evaluasi. Pada implementasi terbaru, halaman Splash, Login, Register, dan Ganti Kata Sandi sudah dihapus dari proyek; aplikasi langsung membuka `MainShell`.
 
 ### 2.4 `main_shell.dart`
 
