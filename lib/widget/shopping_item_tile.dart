@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ingredient_image.dart';
 
 /// Satu baris bahan pada halaman Daftar Belanja (FR-16).
 class ShoppingItemTile extends StatelessWidget {
@@ -25,11 +26,7 @@ class ShoppingItemTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
-            ),
+            IngredientImage(name: name, size: 44, radius: 8),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

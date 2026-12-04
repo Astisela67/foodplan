@@ -6,6 +6,7 @@ import '../util/ui_helpers.dart';
 import '../widget/add_to_plan_sheet.dart';
 import '../widget/primary_button.dart';
 import '../widget/recipe_image.dart';
+import '../widget/ingredient_image.dart';
 
 /// Detail resep — FR-11/FR-12: deskripsi, nutrisi, bahan, dan langkah.
 /// [pickMode]: tombol mengembalikan resep ke halaman pemanggil.
@@ -71,24 +72,45 @@ class RecipeDetailScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          const Text('Bahan-bahan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(height: 6),
-          for (final ing in r.ingredients)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(color: categoryColor(ing.category), shape: BoxShape.circle),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(ing.name)),
-                  Text(formatQty(ing.amount, ing.unit), style: TextStyle(color: Colors.grey.shade700)),
-                ],
-              ),
+
+const Text(
+  'Bahan-bahan',
+  style: TextStyle(
+    fontWeight: FontWeight.bold,
+    fontSize: 15,
+  ),
+),
+const SizedBox(height: 6),
+
+for (final ing in r.ingredients)
+  Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Row(
+      children: [
+        IngredientImage(
+          name: ing.name,
+          size: 55,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            ing.name,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
             ),
+          ),
+        ),
+        Text(
+          formatQty(ing.amount, ing.unit),
+          style: TextStyle(
+            color: Colors.grey.shade700,
+          ),
+        ),
+      ],
+    ),
+  ),
+
           const SizedBox(height: 18),
           const Text('Langkah Memasak', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
           const SizedBox(height: 8),

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../model/recipe.dart';
@@ -33,7 +32,7 @@ class _Agg {
   _Agg(this.name, this.amount, this.unit, this.category);
 }
 
-/// State utama aplikasi: akun, profil, rencana menu, daftar belanja.
+/// State utama aplikasi: profil, rencana menu, daftar belanja.
 /// Semua data disimpan lokal (SharedPreferences) per pengguna.
 class AppState extends ChangeNotifier {
   AppState(this._prefs) {
@@ -78,7 +77,7 @@ class AppState extends ChangeNotifier {
     // Tanpa login: otomatis pakai satu pengguna lokal di perangkat ini.
     if (_currentUser == null) {
       final u = _users.isNotEmpty ? _users.keys.first : 'pengguna';
-      _users.putIfAbsent(u, () => {'name': '', 'hash': ''});
+      _users.putIfAbsent(u, () => {'name': ''});
       _prefs.setString('users', jsonEncode(_users));
       _prefs.setString('currentUser', u);
       _currentUser = u;
@@ -106,55 +105,7 @@ class AppState extends ChangeNotifier {
   }
 
   // --------------------------------------------------------------- akun
-  bool get isLoggedIn => _currentUser != null;
-  String get username => _currentUser ?? '';
   String get name => (_users[_currentUser]?['name'] as String?) ?? '';
-
-  String _hash(String u, String p) => sha256.convert(utf8.encode('$u:$p')).toString();
-
-  Future<String?> register(String name, String username, String password) async {
-    final u = username.trim().toLowerCase();
-    if (_users.containsKey(u)) return 'Username sudah dipakai';
-    _users[u] = {'name': name.trim(), 'hash': _hash(u, password)};
-    await _prefs.setString('users', jsonEncode(_users));
-    _currentUser = u;
-    _data = _defaultData();
-    selectedPlanDate = dateOnly(DateTime.now());
-    await _prefs.setString('currentUser', u);
-    _saveData();
-    notifyListeners();
-    return null;
-  }
-
-  Future<String?> login(String username, String password) async {
-    final u = username.trim().toLowerCase();
-    final user = _users[u];
-    if (user == null || user['hash'] != _hash(u, password)) {
-      return 'Username atau kata sandi salah';
-    }
-    _currentUser = u;
-    _loadData(u);
-    selectedPlanDate = dateOnly(DateTime.now());
-    await _prefs.setString('currentUser', u);
-    notifyListeners();
-    return null;
-  }
-
-  Future<void> logout() async {
-    _currentUser = null;
-    _data = _defaultData();
-    await _prefs.remove('currentUser');
-    notifyListeners();
-  }
-
-  Future<String?> changePassword(String oldPw, String newPw) async {
-    final u = _currentUser;
-    if (u == null) return 'Belum masuk';
-    if (_users[u]['hash'] != _hash(u, oldPw)) return 'Kata sandi lama salah';
-    _users[u]['hash'] = _hash(u, newPw);
-    await _prefs.setString('users', jsonEncode(_users));
-    return null;
-  }
 
   // ------------------------------------------------------------- profil
   int? get age => (_data['age'] as num?)?.toInt();

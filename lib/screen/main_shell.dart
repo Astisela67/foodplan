@@ -11,7 +11,7 @@ import 'profile_screen.dart';
 import 'recipe_screen.dart';
 import 'shopping_list_screen.dart';
 
-/// Kerangka utama aplikasi setelah login: 4 tab (Beranda, Rencana Menu,
+/// Kerangka utama aplikasi: 4 tab (Beranda, Rencana Menu,
 /// Daftar Belanja, Profil) dengan satu bottom navigation dan satu FAB (NFR04).
 class MainShell extends StatefulWidget {
   const MainShell({super.key});

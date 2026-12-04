@@ -14,7 +14,7 @@ class HelpScreen extends StatelessWidget {
     ['Bagaimana mengubah target nutrisi?',
         'Buka Profil > Pengaturan > Tujuan & Target, lalu isi target kalori, protein, karbohidrat, dan lemak harianmu.'],
     ['Apakah data saya aman?',
-        'Data tersimpan di perangkat ini. Kata sandi disimpan dalam bentuk hash, bukan teks asli.'],
+        'Data tersimpan di perangkat ini dan tidak dikirim ke server mana pun.'],
   ];
 
   @override

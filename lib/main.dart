@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'screen/main_shell.dart';
-import 'screen/splash_screen.dart';
 import 'state/app_state.dart';
 
 Future<void> main() async {
@@ -39,12 +38,7 @@ class FoodPlanApp extends StatelessWidget {
           foregroundColor: Colors.black87,
         ),
       ),
-      // Halaman awal ditentukan oleh status login: sesudah masuk/daftar
-      // langsung ke MainShell, sesudah keluar kembali ke Splash.
-      home: Consumer<AppState>(
-        builder: (context, s, _) =>
-            s.isLoggedIn ? MainShell(key: ValueKey(s.username)) : const SplashScreen(),
-      ),
+      home: const MainShell(),
     );
   }
 }
